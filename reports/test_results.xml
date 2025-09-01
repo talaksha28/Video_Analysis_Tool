@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+	<testsuite name="TestVideoForensicIntegration-20241020231315" tests="3" file=".py" time="0.297" timestamp="2024-10-20T23:13:16" failures="0" errors="0" skipped="0">
+		<testcase classname="TestVideoForensicIntegration" name="test_malicious_content_detection" time="0.214" timestamp="2024-10-20T23:13:16" file="test_integration_app.py" line="28">
+			<!--Test if the system can detect suspicious content.-->
+		</testcase>
+		<testcase classname="TestVideoForensicIntegration" name="test_upload_invalid_video" time="0.005" timestamp="2024-10-20T23:13:16" file="test_integration_app.py" line="22">
+			<!--Test uploading an invalid video file.-->
+		</testcase>
+		<testcase classname="TestVideoForensicIntegration" name="test_upload_valid_video" time="0.078" timestamp="2024-10-20T23:13:16" file="test_integration_app.py" line="15">
+			<!--Test uploading a valid video file.-->
+		</testcase>
+	</testsuite>
+</testsuites>

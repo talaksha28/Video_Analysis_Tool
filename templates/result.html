@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Forensic Analysis Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        h1 {
+            color: #4CAF50;
+        }
+        .result-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: left;
+        }
+        .result-box p {
+            margin: 10px 0;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .malicious {
+            color: red;
+            font-weight: bold;
+        }
+        .valid-format {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Video Forensic Analysis Result</h1>
+    
+    <!-- Metadata displayed dynamically from metadata.items() -->
+    <div class="result-box">
+        {% for key, value in metadata.items() %}
+            <p><strong>{{ key }}:</strong> {{ value }}</p>
+        {% endfor %}
+    </div>
+
+    <!-- Detailed forensic information -->
+    <div class="result-box">
+        <p><strong>Frame Count:</strong> {{ metadata.frame_count }}</p>
+        <p><strong>FPS:</strong> {{ metadata.fps }}</p>
+        <p><strong>Resolution:</strong> {{ metadata.width }}x{{ metadata.height }}</p>
+        <p><strong>Codec:</strong> {{ metadata.codec }}</p>
+        <p><strong>Duration:</strong> {{ metadata.duration }} seconds</p>
+        
+        <!-- New Metadata added -->
+        <p><strong>File Name:</strong> {{ metadata.file_name }}</p>
+        <p><strong>File Size:</strong> {{ metadata.file_size }} bytes</p>
+        <p><strong>Upload Time:</strong> {{ metadata.upload_time }}</p>
+        <p><strong>File Hash (MD5):</strong> {{ metadata.file_hash_md5 }}</p>
+        <p><strong>Video Format:</strong> {{ metadata.video_format }}</p>
+        <p><strong>Audio Format:</strong> {{ metadata.audio_format }}</p>
+        <p><strong>Bitrate (Video):</strong> {{ metadata.video_bit_rate }}</p>
+        <p><strong>Bitrate (Audio):</strong> {{ metadata.audio_bit_rate }}</p>
+        <p><strong>Aspect Ratio:</strong> {{ metadata.aspect_ratio }}</p>
+        <p><strong>Color Space:</strong> {{ metadata.color_space }}</p>
+        
+        <!-- Malicious Content Detection -->
+        <p><strong>Malicious Content:</strong> 
+            {% if metadata.malicious_content %}
+                <span class="malicious">Suspicious Content Detected</span>
+            {% else %}
+                <span class="valid-format">No Malicious Content Detected</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <a href="/" class="btn">Upload Another Video</a>
+    <div class="footer">Video Forensic Tool</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+test_calculate_file_hash (test_unit_app.TestVideoForensicFunctions.test_calculate_file_hash) ... ok
+test_extract_basic_metadata (test_unit_app.TestVideoForensicFunctions.test_extract_basic_metadata) ... ok
+test_extract_detailed_metadata (test_unit_app.TestVideoForensicFunctions.test_extract_detailed_metadata) ... ok
+test_is_valid_video_format (test_unit_app.TestVideoForensicFunctions.test_is_valid_video_format) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.049s
+
+OK
